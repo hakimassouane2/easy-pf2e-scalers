@@ -1,7 +1,9 @@
-Hooks.once('init', async function() {
+const { setupNpcRoller } = require("./npc-roller");
 
+Hooks.once("init", async function () { });
+
+Hooks.once("ready", async function () {
+  setupNpcRoller();
 });
 
-Hooks.once('ready', async function() {
 
-});
