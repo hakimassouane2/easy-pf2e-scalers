@@ -1,19 +1,19 @@
-const { SCALE_APP_DATA } = require("./npc-scale-data.js");
+import { SCALE_APP_DATA } from "./npc-scale-data.js";
 
 async function registerNpcRollerHandlebarsTemplates() {
   if (foundry.utils.isNewerVersion(game.version, 13)) {
     // @ts-expect-error
     await foundry.applications.handlebars.loadTemplates([
-      `modules/${MODULENAME}/templates/feature/npc-roller/index.hbs`,
-      `modules/${MODULENAME}/templates/feature/npc-roller/table.hbs`,
-      `modules/${MODULENAME}/templates/feature/npc-roller/cell.hbs`,
+      `modules/easy-pf2e-scalers/templates/npc-roller/index.hbs`,
+      `modules/easy-pf2e-scalers/templates/npc-roller/table.hbs`,
+      `modules/easy-pf2e-scalers/templates/npc-roller/cell.hbs`,
     ]);
   } else {
     // v12 remove later
     await loadTemplates([
-      '../templates/index.hbs',
-      '../templates/cell.hbs',
-      '../templates/table.hbs',
+      "modules/easy-pf2e-scalers/templates/npc-roller/index.hbs",
+      "modules/easy-pf2e-scalers/templates/npc-roller/table.hbs",
+      "modules/easy-pf2e-scalers/templates/npc-roller/cell.hbs",
     ]);
   }
 }
@@ -45,9 +45,7 @@ function enableNpcRollerButton(_app, html) {
     }
   } else {
     // v12 remove later
-    const button = $(
-      `<button><i class="fa fa-dice"></i> NPC Roller</button>`
-    );
+    const button = $(`<button><i class="fa fa-dice"></i> NPC Roller</button>`);
 
     button.on("click", () => {
       new NpcRoller().render(true);
@@ -73,7 +71,7 @@ class NpcRoller extends Application {
 
     return {
       ...options,
-      title: 'NPC Roller',
+      title: "NPC Roller",
       template: `../templates/index.hbs`,
       tabs: [
         {

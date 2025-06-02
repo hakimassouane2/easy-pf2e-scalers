@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-const SCALE_APP_DATA = {
+export const SCALE_APP_DATA = {
   hitPoints: [
     {
       level: -1,
@@ -2441,5 +2441,3 @@ const SCALE_APP_DATA = {
     20, 21, 22, 23, 24,
   ],
 };
-
-module.exports = { SCALE_APP_DATA };

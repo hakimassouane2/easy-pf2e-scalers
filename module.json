@@ -1,8 +1,8 @@
 {
-  "id": "module",
-  "title": "New Module",
-  "description": "",
-  "version": "#{VERSION}#",
+  "id": "easy-pf2e-scalers",
+  "title": "Easy PF2E Scalers",
+  "description": "A module to help with scaling PF2E encounters and NPCs",
+  "version": "1.0.0",
   "library": "false",
   "manifestPlusVersion": "1.2.0",
   "compatibility": {
@@ -17,18 +17,12 @@
     }
   ],
   "relationships": {
-    "systems": [],
+    "systems": ["pf2e"],
     "requires": []
   },
-  "esmodules": [
-    "scripts/module.js"
-  ],
-  "scripts": [
-    "scripts/lib/lib.js"
-  ],
-  "styles": [
-    "styles/module.css"
-  ],
+  "esmodules": ["scripts/module.js"],
+  "scripts": ["scripts/lib/lib.js"],
+  "styles": ["styles/module.css"],
   "languages": [
     {
       "lang": "en",
@@ -36,9 +30,9 @@
       "path": "languages/en.json"
     }
   ],
-  "url": "#{URL}#",
-  "manifest": "#{MANIFEST}#",
-  "download": "#{DOWNLOAD}#",
+  "url": "https://github.com/yourusername/easy-pf2e-scalers",
+  "manifest": "https://raw.githubusercontent.com/yourusername/easy-pf2e-scalers/main/module.json",
+  "download": "https://github.com/yourusername/easy-pf2e-scalers/releases/latest/download/module.zip",
   "license": "LICENSE",
   "readme": "README.md",
   "media": [
