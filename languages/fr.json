@@ -1,0 +1,21 @@
+{
+  "MODULE.hello": "hello",
+  "easy-pf2e-scalers": {
+    "npcRoller": {
+      "button-label": "Générateur de PNJ",
+      "nav-labels": {
+        "strike": "Frappe",
+        "damage": "Dégâts",
+        "ac": "CA",
+        "save": "Sauvegarde",
+        "hp": "PV",
+        "spell": "Sort",
+        "dc": "DD",
+        "areaDamage": "Dégâts de Zone",
+        "perception": "Perception",
+        "abilityScore": "Caractéristique",
+        "skill": "Compétence"
+      }
+    }
+  }
+}

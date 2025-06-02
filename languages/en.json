@@ -1,3 +1,21 @@
 {
-    "MODULE.hello": "hello"
+  "MODULE.hello": "hello",
+  "easy-pf2e-scalers": {
+    "npcRoller": {
+      "button-label": "NPC Roller",
+      "nav-labels": {
+        "strike": "Strike",
+        "damage": "Damage",
+        "ac": "AC",
+        "save": "Save",
+        "hp": "HP",
+        "spell": "Spell",
+        "dc": "DC",
+        "areaDamage": "Area Damage",
+        "perception": "Perception",
+        "abilityScore": "Ability Score",
+        "skill": "Skill"
+      }
+    }
+  }
 }

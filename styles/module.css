@@ -1,0 +1,240 @@
+.npc-roller-button {
+  background: #4a4a4a;
+  border: 1px solid #000;
+  border-radius: 3px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1;
+  margin: 0 4px;
+  padding: 8px 12px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.npc-roller-button:hover {
+  background: #5a5a5a;
+  box-shadow: 0 0 5px red;
+}
+
+.directory-footer.action-buttons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 8px;
+  gap: 8px;
+}
+
+/* Sidebar styles */
+.npc-roller-sidebar {
+  width: 200px;
+  background: #f5f5f5;
+  border-right: 1px solid #ccc;
+}
+.npc-roller-category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.npc-roller-category-item {
+  width: 100%;
+  padding: 10px 16px;
+  cursor: pointer;
+  color: #222;
+  font-size: 1.1em;
+  border: none;
+  background: none;
+  transition: background 0.2s;
+}
+.npc-roller-category-item.active {
+  background: #e0e0e0;
+  font-weight: bold;
+  color: #111;
+}
+.npc-roller-category-item:hover {
+  background: #eaeaea;
+}
+
+/* Table styles */
+.roll-app-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5em;
+}
+.roll-app-table thead tr {
+  background: #444;
+  color: #fff;
+}
+.roll-app-table th,
+.roll-app-table td {
+  padding: 6px 12px;
+  text-align: center;
+  border: 1px solid #bbb;
+}
+.roll-app-table tbody tr:nth-child(even) {
+  background: #f5f5f5;
+}
+.roll-app-table tbody tr.selected {
+  background: #ffe082 !important;
+  font-weight: bold;
+}
+
+.easy-pf2e-scalers-npc-roller .npc-roller-layout {
+  display: flex;
+  height: 100%;
+}
+.easy-pf2e-scalers-npc-roller .npc-roller-sidebar {
+  width: 160px;
+  background: #23221d;
+  border-right: 2px solid #444;
+  min-height: 100%;
+  font-family: var(--font-primary, "Signika", "Arial", sans-serif);
+}
+.easy-pf2e-scalers-npc-roller .npc-roller-category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.easy-pf2e-scalers-npc-roller .npc-roller-category-item {
+  width: 100%;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #e0e0e0;
+  font-size: 1em;
+  border: none;
+  background: none;
+  transition: background 0.2s, color 0.2s;
+  text-align: left;
+}
+.easy-pf2e-scalers-npc-roller .npc-roller-category-item.active {
+  background: #44413a;
+  font-weight: bold;
+  color: #fff;
+}
+.easy-pf2e-scalers-npc-roller .npc-roller-category-item:hover {
+  background: #35332c;
+  color: #fff;
+}
+.easy-pf2e-scalers-npc-roller .npc-roller-main {
+  flex: 1;
+  padding: 0;
+  background: #eceae0;
+  font-family: var(--font-primary, "Signika", "Arial", sans-serif);
+}
+.easy-pf2e-scalers-npc-roller .roll-app {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  min-height: 100%;
+}
+.easy-pf2e-scalers-npc-roller .roll-app-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+.easy-pf2e-scalers-npc-roller .roll-app-nav button {
+  all: unset;
+  background: unset;
+  border: unset;
+  padding: 4px 8px;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-14, 14px);
+  cursor: pointer;
+  text-align: left;
+  color: black;
+  border-radius: 0;
+  transition: background 0.2s, color 0.2s;
+}
+.easy-pf2e-scalers-npc-roller .roll-app-nav button.active {
+  font-weight: bold;
+  color: #000;
+}
+.easy-pf2e-scalers-npc-roller .npc-roller-main {
+  padding: 0;
+  background: #eceae0;
+  font-family: var(--font-primary, "Signika", "Arial", sans-serif);
+}
+.easy-pf2e-scalers-npc-roller .roll-app-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 1em;
+}
+.easy-pf2e-scalers-npc-roller .roll-app-table thead tr,
+.easy-pf2e-scalers-npc-roller .roll-app-table tbody tr {
+  text-align: center;
+}
+.easy-pf2e-scalers-npc-roller .roll-app-table th,
+.easy-pf2e-scalers-npc-roller .roll-app-table td {
+  padding: 6px 10px;
+  text-align: center;
+  border: 1px solid #bbb;
+  font-family: var(--font-primary, "Signika", "Arial", sans-serif);
+  background: none;
+}
+.easy-pf2e-scalers-npc-roller .roll-app-table thead tr {
+  background: #44413a;
+  color: #fff;
+}
+.easy-pf2e-scalers-npc-roller .roll-app-table tbody tr.selected {
+  background: rgb(0 0 0 / 66%) !important;
+  color: white;
+}
+.easy-pf2e-scalers-npc-roller
+  .roll-app-table
+  tbody
+  tr.selected
+  button.rollable {
+  color: white;
+}
+.easy-pf2e-scalers-npc-roller .roll-app-table tbody tr:nth-child(2n) {
+  background: rgba(0 0 0 / 20%);
+}
+.easy-pf2e-scalers-npc-roller .roll-app-table tbody tr:nth-child(2n):hover {
+  background: rgba(0 0 0 / 30%);
+}
+.easy-pf2e-scalers-npc-roller .roll-app-table tbody tr:not(.selected):hover {
+  background: rgba(0 0 0 / 10%);
+}
+.easy-pf2e-scalers-npc-roller .roll-app-table button.rollable {
+  all: unset;
+  background: unset;
+  border: unset;
+  width: unset;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-14, 14px);
+  display: block;
+  padding: 0 32px;
+  margin: 0 auto;
+  cursor: pointer;
+}
+.easy-pf2e-scalers-npc-roller .roll-app-table button.rollable:hover {
+  font-weight: bold;
+}
+
+.npc-roller-actor-btn {
+  color: #fff !important;
+  border-radius: 4px;
+  height: 28px;
+  line-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #646363;
+  border: 2px solid #d8c384;
+  font-size: 0.9em;
+  font-weight: 500;
+  padding: 4px 4px;
+}
+.npc-roller-actor-btn:hover {
+  text-shadow: 0 0 8px var(--color-shadow-primary);
+}
+.npc-roller-actor-btn i.fa-dice {
+  margin-right: 4px;
+  font-size: 1em;
+}
