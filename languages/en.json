@@ -15,6 +15,18 @@
         "perception": "Perception",
         "abilityScore": "Ability Score",
         "skill": "Skill"
+      },
+      "scaler-strike": "Scaler Strike",
+      "table-labels": {
+        "extreme": "Extreme",
+        "high": "High",
+        "moderate": "Moderate",
+        "low": "Low",
+        "terrible": "Terrible",
+        "abysmal": "Abysmal",
+        "limited": "Limited",
+        "unlimited": "Unlimited",
+        "level": "Level"
       }
     }
   }

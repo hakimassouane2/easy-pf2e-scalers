@@ -202,9 +202,10 @@ class NpcRoller extends Application {
       this.selectedCategory = category;
       this.render();
     });
-    html
-      .find("button.rollable")
-      .on("click", this._handleRollButtonClick.bind(this));
+
+    html.find("button.rollable").on("click", (event) => {
+      this._handleRollButtonClick(event);
+    });
   }
 
   _onControlToken() {
@@ -219,6 +220,67 @@ class NpcRoller extends Application {
     const secret = game?.keyboard?.isModifierActive(
       KeyboardManager.MODIFIER_KEYS.CONTROL
     );
+
+    // Handle HP range click
+    if (target.data("hp-min") !== undefined && target.data("hp-max") !== undefined) {
+      const min = parseInt(target.data("hp-min"));
+      const max = parseInt(target.data("hp-max"));
+      const randomHP = Math.floor(Math.random() * (max - min + 1)) + min;
+      
+      if (token?.actor) {
+        // First update max HP
+        await token.actor.update({
+          "system.attributes.hp.max": randomHP
+        });
+        // Then update current HP to match
+        await token.actor.update({
+          "system.attributes.hp.value": randomHP
+        });
+        ui.notifications.info(`Set ${token.actor.name}'s HP to ${randomHP}`);
+      }
+      return;
+    }
+
+    // Handle AC value click
+    if (target.data("ac-value") !== undefined) {
+      const acValue = parseInt(target.data("ac-value"));
+      
+      if (token?.actor) {
+        try {
+          // Update both the value and the base modifier
+          const updateData = {
+            "system.attributes.ac.value": acValue,
+            "system.attributes.ac.modifiers": [{
+              slug: "base",
+              label: "Modifier",
+              domains: ["all", "dex-based"],
+              modifier: acValue - 10, // AC is base 10 + modifier
+              type: "untyped",
+              ability: null,
+              adjustments: [],
+              force: false,
+              enabled: true,
+              ignored: false,
+              source: null,
+              custom: false,
+              damageType: null,
+              damageCategory: null,
+              critical: null,
+              tags: [],
+              hideIfDisabled: false,
+              kind: "modifier",
+              predicate: []
+            }]
+          };
+          
+          await token.actor.update(updateData);
+          ui.notifications.info(`Set ${token.actor.name}'s AC to ${acValue}`);
+        } catch (error) {
+          ui.notifications.error(`Failed to update AC: ${error.message}`);
+        }
+      }
+      return;
+    }
 
     if (formula) {
       let roll;
@@ -259,46 +321,152 @@ class NpcRoller extends Application {
         return;
       }
 
-      // Handle strike attack
-      if (lowerCase.includes("strike attack")) {
-        const targetToken = canvas.tokens?.placeables.find((t) => t.isTargeted);
-        if (targetToken) {
-          const targetActor = targetToken.actor;
-          if (targetActor) {
-            const ac = targetActor.system.attributes.ac.value;
-            const options = {
-              type: "attack-roll",
-              identifier: "strike-attack",
-              action: "strike",
-              damaging: true,
-              target: {
-                actor: targetActor,
-                token: targetToken,
-                ac,
-              },
-              showBreakdown: true,
-            };
-            // Use StrikeAttackRoll if available, otherwise CheckRoll
-            const rollClass =
-              CONFIG.PF2E?.Roll?.StrikeAttackRoll ??
-              CONFIG.PF2E?.Roll?.CheckRoll;
-            const roll = new rollClass(formulaString, {}, options);
-            await roll.toMessage({
-              speaker: ChatMessage.getSpeaker({ token: token?.document }),
-              flavor: rollName,
-              rollMode: secret
-                ? CONST.DICE_ROLL_MODES.PRIVATE
-                : game.settings.get("core", "rollMode"),
-              create: true,
-            });
-            return;
+      // Handle saving throw value click
+      if (lowerCase.includes("saving throw")) {
+        const saveValue = parseInt(formulaString.replace("1d20+", ""));
+        new Dialog({
+          title: "Choose Save Type",
+          content: `<p>Which save type to update?</p>`,
+          buttons: {
+            fortitude: {
+              label: "Fortitude",
+              callback: () => updateSaveValue("fortitude", saveValue),
+            },
+            reflex: {
+              label: "Reflex",
+              callback: () => updateSaveValue("reflex", saveValue),
+            },
+            will: {
+              label: "Will",
+              callback: () => updateSaveValue("will", saveValue),
+            },
+          },
+          default: "fortitude",
+        }).render(true);
+
+        async function updateSaveValue(type, value) {
+          if (token?.actor) {
+            try {
+              await token.actor.update({
+                [`system.saves.${type}.value`]: value,
+                [`system.saves.${type}.base`]: value
+              });
+              ui.notifications.info(`Set ${token.actor.name}'s ${type} save to ${value}`);
+            } catch (error) {
+              ui.notifications.error(`Failed to update ${type} save: ${error.message}`);
+            }
           }
         }
+        return;
+      }
+
+      // Handle strike attack
+      if (lowerCase.includes("strike attack")) {
+        const token = canvas.tokens?.controlled[0];
+        if (token?.actor) {
+          const attackBonus = parseInt(formulaString.replace("1d20+", "")) || 0;
+          
+          console.log("Attack bonus:", attackBonus);
+          
+          // Check for existing Scaler Strike
+          const existingAttack = token.actor.items.find(item => 
+            item.type === "melee" && 
+            (item.name === "Scaler Strike" || item.name === "Attaque Scale")
+          );
+
+          if (existingAttack) {
+            // Update existing attack
+            try {
+              await existingAttack.update({
+                "system.bonus.value": attackBonus
+              });
+              ui.notifications.info(`Updated ${existingAttack.name} to +${attackBonus} bonus for ${token.actor.name}`);
+            } catch (error) {
+              console.error("Error updating attack:", error);
+              ui.notifications.error("Failed to update attack. Please try again.");
+            }
+          } else {
+            // Create new attack
+            const attackData = {
+              name: game.i18n.localize("easy-pf2e-scalers.npcRoller.scaler-strike"),
+              type: "melee",
+              system: {
+                description: {
+                  value: "",
+                  gm: ""
+                },
+                publication: {
+                  title: "",
+                  authors: "",
+                  license: "OGL",
+                  remaster: false
+                },
+                rules: [],
+                slug: null,
+                traits: {
+                  otherTags: [],
+                  value: []
+                },
+                damageRolls: {},
+                bonus: {
+                  value: attackBonus
+                },
+                attackEffects: {
+                  value: []
+                }
+              },
+              img: "systems/pf2e/icons/default-icons/melee.svg",
+              flags: {}
+            };
+
+            try {
+              await token.actor.createEmbeddedDocuments("Item", [attackData]);
+              ui.notifications.info(`Added new ${attackData.name} with +${attackBonus} bonus to ${token.actor.name}`);
+            } catch (error) {
+              console.error("Error creating attack:", error);
+              ui.notifications.error("Failed to create attack. Please try again.");
+            }
+          }
+        }
+        return;
       }
 
       // Handle other rolls
-      if (lowerCase.includes("damage")) {
-        roll = CONFIG.Dice.rolls.find((r) => r.name === "DamageRoll");
+      if (lowerCase.includes("damage") && lowerCase === "strike damage") {
+        const token = canvas.tokens?.controlled[0];
+        if (token?.actor) {
+          // Check for existing Scaler Strike
+          const existingAttack = token.actor.items.find(item => 
+            item.type === "melee" && 
+            (item.name === "Scaler Strike" || item.name === "Attaque Scale")
+          );
+
+          if (existingAttack) {
+            // Extract damage formula from the button
+            const damageFormula = formulaString;
+            try {
+              // Overwrite the main damage entry
+              await existingAttack.update({
+                "system.damageRolls": {
+                  "main": {
+                    "damage": damageFormula,
+                    "damageType": "untyped",
+                    "category": null
+                  }
+                }
+              });
+              ui.notifications.info(`Updated ${existingAttack.name}'s damage to ${damageFormula}`);
+            } catch (error) {
+              console.error("Error updating attack damage:", error);
+              ui.notifications.error("Failed to update attack damage. Please try again.");
+            }
+          }
+
+          // Roll the damage
+          roll = CONFIG.Dice.rolls.find((r) => r.name === "DamageRoll");
+        } else {
+          roll = Roll;
+        }
       } else {
         roll = Roll;
       }
@@ -310,9 +478,7 @@ class NpcRoller extends Application {
           whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id),
         },
         {
-          rollMode: secret
-            ? CONST.DICE_ROLL_MODES.PRIVATE
-            : game.settings.get("core", "rollMode"),
+          rollMode: game.settings.get("core", "rollMode"),
           create: true,
         }
       );
@@ -324,6 +490,23 @@ class NpcRoller extends Application {
 
     return super.close();
   }
+}
+
+// Helper function to check if the target is off-guard from flanking
+function isOffGuardFromFlanking(target, origin) {
+  // Only creatures can be flanked and must be flankable
+  if (!target?.type || target.type !== "creature" || !target.system?.attributes?.flanking?.flankable) {
+    return false;
+  }
+  const flanking = target.system.attributes.flanking;
+  // Simulate roll options and offGuardable logic
+  const rollOptions = ["item:type:condition", "item:slug:off-guard"];
+  // If offGuardable is a number, origin's level must be higher
+  const offGuardable = typeof flanking.offGuardable === "number" ? origin.system.details.level.value > flanking.offGuardable : flanking.offGuardable;
+  // Immunities check (simulate)
+  const immunities = target.system.attributes.immunities || [];
+  const immune = immunities.some(i => i.label === "off-guard");
+  return offGuardable && !immune;
 }
 
 export { NpcRoller };

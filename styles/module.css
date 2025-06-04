@@ -7,7 +7,7 @@
   display: inline-block;
   font-size: 14px;
   line-height: 1;
-  margin: 0 4px;
+  margin: 0;
   padding: 8px 12px;
   text-align: center;
   text-decoration: none;
@@ -16,7 +16,7 @@
 
 .npc-roller-button:hover {
   background: #5a5a5a;
-  box-shadow: 0 0 5px red;
+  box-shadow: none;
 }
 
 .directory-footer.action-buttons {
@@ -220,21 +220,37 @@
 .npc-roller-actor-btn {
   color: #fff !important;
   border-radius: 4px;
-  height: 28px;
+  height: 26px;
   line-height: 24px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #646363;
+  background: #555;
   border: 2px solid #d8c384;
   font-size: 0.9em;
   font-weight: 500;
   padding: 4px 4px;
 }
-.npc-roller-actor-btn:hover {
-  text-shadow: 0 0 8px var(--color-shadow-primary);
-}
+
 .npc-roller-actor-btn i.fa-dice {
   margin-right: 4px;
   font-size: 1em;
+}
+
+.npc-roller-actor-btn i.fa-dice:hover {
+   text-shadow: 0 0 8px var(--color-shadow-primary);
+}
+
+.criticalFailure {
+  color: #ff0000;
+
+}
+.criticalSuccess {
+  color: #008000;
+}
+.success {
+  color: #0000ff;
+}
+.failure {
+  color: #ff4500;
 }

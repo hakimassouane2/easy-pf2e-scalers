@@ -93,7 +93,7 @@ Hooks.on("renderActorSheet", (app, html, data) => {
   if (adjustments.length > 0) {
     // Create the button
     const button = $(`
-      <button type="button" class="npc-roller-button npc-roller-actor-btn" title="NPC Roller" style="margin-right: 4px;">
+      <button type="button" class="npc-roller-button npc-roller-actor-btn" title="NPC Roller">
         <i class="fa fa-dice"></i>
       </button>
     `);
@@ -104,4 +104,23 @@ Hooks.on("renderActorSheet", (app, html, data) => {
     // Insert before the elite button
     adjustments.find("a.elite").before(button);
   }
+});
+
+// Add NPC Roller button to the token HUD
+Hooks.on("renderTokenHUD", (hud, html, tokenData) => {
+  // Create the button
+  const npcRollerBtn = $(`
+    <div class="control-icon npc-roller-hud-btn" title="NPC Roller">
+      <i class="fa fa-dice"></i>
+    </div>
+  `);
+
+  // Add click handler
+  npcRollerBtn.on("click", () => {
+    new NpcRoller().render(true);
+  });
+
+  // Add the button to the left of the gear/settings button
+  html.find('.control-icon[data-action="config"]')
+    .before(npcRollerBtn);
 });

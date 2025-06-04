@@ -3,11 +3,16 @@
     <button class="rollable" data-formula="{{formulaBase}}{{value.original}}" data-rollname="{{rollName}}">{{value.original}}</button>
     {{else}}
     {{#xdy_isNaN value}}
-    <button class="rollable" data-formula="(1d{{value.die}})+{{value.minimum}}-1" data-rollname="{{rollName}}">
+    <button class="rollable" data-formula="(1d{{value.die}})+{{value.minimum}}-1" data-rollname="{{rollName}}" data-hp-min="{{value.minimum}}" data-hp-max="{{value.maximum}}">
         {{value.minimum}}-{{value.maximum}}
     </button>
     {{else}}
-    <button class="rollable" data-formula="{{formulaBase}}{{value}}" data-rollname="{{rollName}}">{{value}}</button>
+    <button class="rollable {{#if (eq rollName "Armor Class")}}ac-button{{/if}}" 
+            data-formula="{{formulaBase}}{{value}}" 
+            data-rollname="{{rollName}}" 
+            {{#if (eq rollName "Armor Class")}}data-ac-value="{{value}}"{{/if}}>
+        {{value}}
+    </button>
     {{/xdy_isNaN}}
     {{/if}}
 </td>
